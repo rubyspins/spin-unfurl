@@ -51,8 +51,8 @@ jobs:
           test "$(git -C "$SPINEL_ROOT" rev-parse HEAD)" = "$SPINEL_REV"
           echo "$SPINEL_ROOT/bin" >> "$GITHUB_PATH"
 
-      - name: Install rbs
-        run: gem install --no-document rbs
+      - name: Install rbs and nokogiri
+        run: gem install --no-document rbs nokogiri
 
       - name: Print toolchain versions
         run: |
@@ -85,7 +85,7 @@ jobs:
           make deps
           make -j"$(nproc)"
           echo "${HOME}/spinel-master/bin" >> "${GITHUB_PATH}"
-      - run: gem install --no-document rbs
+      - run: gem install --no-document rbs nokogiri
       - name: Verify against upstream master
         run: |
           spinel --version

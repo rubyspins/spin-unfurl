@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
-require_relative "lib/spin_unfurl"
+# Read, not required: loading the library needs nokogiri.
+version = File.read(File.join(__dir__, "lib", "spin_unfurl.rb"), encoding: "UTF-8")[/VERSION = "([^"]+)"/, 1]
 
 Gem::Specification.new do |spec|
   spec.name = "spin-unfurl"
-  spec.version = SpinUnfurl::VERSION
+  spec.version = version
   spec.authors = ["SpinUnfurl contributors"]
   spec.summary = "SSRF-safe link previews for CRuby and Spinel"
   spec.description = "Reads a page's OpenGraph title, description and image for a URL someone else chose, " \
