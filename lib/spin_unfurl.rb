@@ -1,7 +1,21 @@
 # frozen_string_literal: true
 
+require_relative "spin_unfurl/address"
+require_relative "spin_unfurl/fetcher"
+require_relative "spin_unfurl/link"
+
+# Link previews that are safe to fetch for a URL someone else chose.
 module SpinUnfurl
   VERSION = "0.1.0"
+
+  # A page's title and description, its address, and its image's address or nil.
+  Preview = Struct.new(:title, :description, :url, :image)
+
+  # A rewrite that reads tweets through fxtwitter.com, which serves OpenGraph tags.
+  TWITTER = {
+    "twitter.com" => "fxtwitter.com", "www.twitter.com" => "fxtwitter.com",
+    "x.com" => "fxtwitter.com", "www.x.com" => "fxtwitter.com"
+  }.freeze
 
   @init_count = (@init_count || 0) + 1
 
@@ -9,28 +23,12 @@ module SpinUnfurl
     @init_count
   end
 
-  # Format a trimmed label with an exclamation mark.
-  # Raises ArgumentError when the input is nil or blank.
-  def self.label(name)
-    raise ArgumentError, "name must be a non-empty String" unless name.is_a?(String)
-
-    trimmed = name.strip
-    raise ArgumentError, "name must not be blank" if trimmed.empty?
-
-    trimmed.upcase + "!"
-  end
-
-  # Join non-empty tokens with a separator while preserving Unicode characters.
-  def self.join_tags(tags, separator = " · ")
-    raise ArgumentError, "tags must be an Array" unless tags.is_a?(Array)
-
-    cleaned = []
-    tags.each do |tag|
-      next if tag.nil?
-
-      text = tag.to_s.strip
-      cleaned << text unless text.empty?
-    end
-    cleaned.join(separator)
+  # The Preview of url, or nil when there is nothing safe to show.
+  #
+  # deadline:: seconds for the whole preview, the image check included.
+  # rewrite:: {host => other host} to fetch a page from somewhere else, such as TWITTER.
+  # connect_to:: {host => "ip:port"} for tests. It skips the address check for those hosts.
+  def self.preview(url, deadline: 5, rewrite: {}, connect_to: {})
+    Fetcher.new(deadline, rewrite, connect_to).preview(url)
   end
 end

@@ -220,15 +220,10 @@ def consumer_script(require_spelling, const_name)
   <<~RUBY
     require "#{require_spelling}"
     puts "version=\#{#{const_name}::VERSION}"
-    puts "ascii=\#{#{const_name}.label("ruby")}"
-    puts "unicode=\#{#{const_name}.label("ルビー ruby")}"
-    puts "tags=\#{#{const_name}.join_tags(["ruby", "", "ルビー", nil, "native"])}"
-    begin
-      #{const_name}.label("   ")
-      puts "blank_error=missed"
-    rescue ArgumentError => e
-      puts "blank_error=\#{e.message}"
-    end
+    puts "link=\#{#{const_name}::Link.parse("HTTP://Example.com/ü")}"
+    puts "public=\#{#{const_name}::Address.public?("8.8.8.8")}"
+    puts "private=\#{#{const_name}::Address.public?("::ffff:10.0.0.1")}"
+    puts "refused=\#{#{const_name}.preview("http://127.0.0.1/").nil?}"
   RUBY
 end
 
@@ -254,7 +249,7 @@ $compiler_info = CompatReport.resolve_compiler(
 puts "Verifying #{pkg[:gem_name]} #{pkg[:version]} (#{pkg[:const_name]})..."
 
 test_file = File.join(ROOT, "test", "#{pkg[:require_name]}_test.rb")
-expected_file = File.join(ROOT, "test", "#{pkg[:require_name]}_test.expected")
+expected_file = File.join(ROOT, "test", "#{pkg[:require_name]}_test.rb.expected") # where `spin test` looks
 fail_verify("Missing #{test_file}", options: options) unless File.exist?(test_file)
 fail_verify("Missing #{expected_file}", options: options) unless File.exist?(expected_file)
 expected_out = File.read(expected_file)
@@ -320,7 +315,9 @@ end
 run_cmd(["rbs", "-I", "sig", "validate"], label: "rbs validate", stage: "load", options: options)
 rbs_test_bin = File.join(ROOT, "build", "test", "#{pkg[:require_name]}_test_rbs")
 FileUtils.mkdir_p(File.dirname(rbs_test_bin))
-run_cmd(["spinel", "--strict-require", "--rbs", "sig", "--strict-rbs", "--cc=#{ENV.fetch("CC", "cc")} -DSP_RBS_CHECK",
+# `spin flags` has the -I and --link options of the dependencies `spin test` just built.
+spin_flags, = run_cmd(["spin", "flags"], label: "spin flags", stage: "compile", options: options)
+run_cmd(["spinel", *spin_flags.split, "--rbs", "sig", "--strict-rbs", "--cc=#{ENV.fetch("CC", "cc")} -DSP_RBS_CHECK",
          "-I", "lib", test_file, "-o", rbs_test_bin],
         label: "spinel --rbs sig --strict-rbs (test)", stage: "compile", options: options)
 $compile_checks << { "name" => "rbs-test-compile", "status" => "pass", "detail" => "compiled #{File.basename(rbs_test_bin)} with sig/" }
@@ -348,9 +345,10 @@ Dir.mktmpdir("spin-gem-verify-") do |tmp|
 
   gem_home = File.join(tmp, "gem_home")
   FileUtils.mkdir_p(gem_home)
+  # Only third-party gems (nokogiri) may come from the system's gem directories.
   iso_env = {
     "GEM_HOME" => gem_home,
-    "GEM_PATH" => gem_home,
+    "GEM_PATH" => [gem_home, *Gem.path].join(File::PATH_SEPARATOR),
     "BUNDLE_GEMFILE" => nil,
     "RUBYOPT" => nil,
   }

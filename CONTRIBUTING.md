@@ -3,8 +3,8 @@
 ## First contribution walkthrough
 
 1. Install Ruby (>= 3.2), Bundler, and Spinel (`spin` and `spinel` on `PATH`).
-2. Edit `lib/spin_unfurl.rb` and add test cases in `test/spin_unfurl_test.rb` (and update `test/spin_unfurl_test.expected` intentionally after checking CRuby output).
-3. Run `./bin/verify`. Both CRuby (isolated gem + Bundler) and Spinel (`spin test` + sibling native consumer) must match byte for byte.
+2. Edit `lib/spin_unfurl.rb` and add test cases in `test/spin_unfurl_test.rb` (and update `test/spin_unfurl_test.rb.expected` intentionally after checking CRuby output).
+3. Run `bin/lint`, then `./bin/verify`. Both CRuby (isolated gem + Bundler) and Spinel (`spin test` + sibling native consumer) must match byte for byte.
 4. Keep CRuby-only test dependencies outside `test/*.rb` so `spin test` stays self-contained.
 
 ## Testing index resolution locally
