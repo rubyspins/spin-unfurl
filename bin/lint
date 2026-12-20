@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# bin/lint [-a]: RuboCop and reek must pass. -a lets RuboCop fix what it safely can.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+export LANG=${LANG:-en_US.UTF-8}
+status=0
+echo "== rubocop"; bundle exec rubocop ${1:+"$1"} || status=1
+echo "== reek"; bundle exec reek lib test || status=1
+exit $status
