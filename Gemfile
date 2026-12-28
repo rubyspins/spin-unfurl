@@ -6,7 +6,5 @@ gemspec
 
 # bin/lint
 group :lint do
-  gem "reek", "~> 6.5", require: false
-  gem "rubocop", "~> 1.93", require: false
-  gem "rubocop-performance", "~> 1.26", require: false
+  gem "spin-lint", "~> 0.1", require: false
 end
