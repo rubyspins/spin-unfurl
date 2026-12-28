@@ -6,7 +6,7 @@ require_relative "spin_unfurl/link"
 
 # Link previews that are safe to fetch for a URL someone else chose.
 module SpinUnfurl
-  VERSION = "0.1.1"
+  VERSION = "0.1.2"
 
   # A page's title and description, its address, and its image's address or nil.
   Preview = Struct.new(:title, :description, :url, :image)
