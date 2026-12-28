@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 # Read, not required: loading the library needs nokogiri.
 version = File.read(File.join(__dir__, "lib", "spin_unfurl.rb"), encoding: "UTF-8")[/VERSION = "([^"]+)"/, 1]
 
