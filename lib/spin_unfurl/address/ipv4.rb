@@ -19,9 +19,7 @@ module SpinUnfurl
           !number.nil? && public_number?(number)
         end
 
-        def public_number?(number)
-          REFUSED.none? { |first, bits| (number >> (32 - bits)) == (first >> (32 - bits)) }
-        end
+        def public_number?(number) = REFUSED.none? { |first, bits| (number >> (32 - bits)) == (first >> (32 - bits)) }
 
         # A dotted quad as an Integer, or nil.
         def parse(text)

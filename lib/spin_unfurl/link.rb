@@ -6,7 +6,7 @@ module SpinUnfurl
   # An absolute http or https URL to fetch: no user or password, only the scheme's usual
   # port, and a host that is a plain ASCII name or an IP address.
   class Link
-    PORTS = {"http" => 80, "https" => 443}.freeze
+    PORTS = { "http" => 80, "https" => 443 }.freeze
 
     # A Link, or nil for anything else.
     def self.parse(url) = Parser.parse(url)

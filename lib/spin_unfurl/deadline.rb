@@ -6,9 +6,7 @@ module SpinUnfurl
 
   # One time limit for every wait of a preview.
   class Deadline
-    def initialize(seconds)
-      @at = clock + seconds
-    end
+    def initialize(seconds) = @at = clock + seconds
 
     # The seconds left. Raises Refused when there are none.
     def left

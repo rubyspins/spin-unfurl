@@ -12,8 +12,9 @@ Gem::Specification.new do |spec|
                      "refusing private addresses. Compiles natively with Spinel."
   spec.license = "MIT"
   spec.homepage = "https://github.com/rubyspins/spin-unfurl"
-  spec.metadata = {"changelog_uri" => "https://github.com/rubyspins/spin-unfurl/blob/main/CHANGELOG.md",
-                   "source_code_uri" => "https://github.com/rubyspins/spin-unfurl"}
+  spec.metadata = { "changelog_uri" => "https://github.com/rubyspins/spin-unfurl/blob/main/CHANGELOG.md",
+                   "source_code_uri" => "https://github.com/rubyspins/spin-unfurl",
+"rubygems_mfa_required" => "true" }
   spec.required_ruby_version = ">= 3.2"
 
   # Explicit file list works before the first git commit and ships both require spellings.
@@ -27,7 +28,7 @@ Gem::Specification.new do |spec|
     "spin-unfurl.rb",
     "spin_unfurl.rb",
     *Dir.glob("lib/**/*.rb", base: __dir__).sort,
-    *Dir.glob("sig/**/*.rbs", base: __dir__).sort,
+    *Dir.glob("sig/**/*.rbs", base: __dir__).sort
   ].uniq
   spec.require_paths = ["lib"]
   spec.add_dependency "nokogiri", "~> 1.19"

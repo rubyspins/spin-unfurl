@@ -10,9 +10,7 @@ module SpinUnfurl
     Route = Struct.new(:ip, :port)
 
     # connect_to sends the names it lists to "ip:port", with no address check. For tests.
-    def initialize(connect_to)
-      @connect_to = connect_to
-    end
+    def initialize(connect_to) = @connect_to = connect_to
 
     # A Route, or nil when the link may not be fetched.
     def route(link)
