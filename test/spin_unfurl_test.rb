@@ -24,9 +24,7 @@ def reply(socket, status, type, body)
   socket.write("HTTP/1.1 #{status} X\r\nContent-Type: #{type}\r\nContent-Length: #{body.bytesize}\r\nConnection: close\r\n\r\n#{body}")
 end
 
-def redirect(socket, location)
-  socket.write("HTTP/1.1 302 Found\r\nLocation: #{location}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
-end
+def redirect(socket, location) = socket.write("HTTP/1.1 302 Found\r\nLocation: #{location}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
 
 # PAGE in chunks, each under the size line the block gives it.
 def chunked(socket)
@@ -113,7 +111,7 @@ rescue IOError, SystemCallError
   nil
 end
 
-LOCAL = {"page.test" => "127.0.0.1:#{PORT}", "img.test" => "127.0.0.1:#{PORT}"}.freeze
+LOCAL = { "page.test" => "127.0.0.1:#{PORT}", "img.test" => "127.0.0.1:#{PORT}" }.freeze
 
 def preview(url) = SpinUnfurl.preview(url, deadline: 2, connect_to: LOCAL)
 
@@ -163,8 +161,8 @@ show "no image", preview("http://page.test/no-image")
 show "private links", preview("http://page.test/private-links")
 long = preview("http://page.test/long")
 puts "long: #{long.title.length} #{long.description.length} #{long.title.end_with?("…")}"
-rewrite = {"other.test" => "page.test"}
-show "rewrite", SpinUnfurl.preview("http://other.test/page?q=1", deadline: 2, rewrite: rewrite, connect_to: LOCAL)
+rewrite = { "other.test" => "page.test" }
+show "rewrite", SpinUnfurl.preview("http://other.test/page?q=1", deadline: 2, rewrite:, connect_to: LOCAL)
 puts "twitter=#{SpinUnfurl::TWITTER["x.com"]}"
 
 puts "-- nothing to show"

@@ -19,16 +19,12 @@ module SpinUnfurl
 
   @init_count = (@init_count || 0) + 1
 
-  def self.init_count
-    @init_count
-  end
+  def self.init_count = @init_count
 
   # The Preview of url, or nil when there is nothing safe to show.
   #
   # deadline:: seconds for the whole preview, the image check included.
   # rewrite:: {host => other host} to fetch a page from somewhere else, such as TWITTER.
   # connect_to:: {host => "ip:port"} for tests. It skips the address check for those hosts.
-  def self.preview(url, deadline: 5, rewrite: {}, connect_to: {})
-    Fetcher.new(deadline, rewrite, connect_to).preview(url)
-  end
+  def self.preview(url, deadline: 5, rewrite: {}, connect_to: {}) = Fetcher.new(deadline, rewrite, connect_to).preview(url)
 end
