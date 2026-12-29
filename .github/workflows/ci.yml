@@ -25,6 +25,7 @@ jobs:
       - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1
         with:
           ruby-version: "4.1"
+      - run: gem install --no-document nokogiri
       - run: set -o pipefail; ruby --enable-frozen-string-literal -Ilib test/spin_unfurl_test.rb | diff test/spin_unfurl_test.rb.expected -
 
   verify:
