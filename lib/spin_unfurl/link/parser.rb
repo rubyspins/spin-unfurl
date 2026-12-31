@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinUnfurl
   class Link
     # The strict reading of a URL behind Link.parse.

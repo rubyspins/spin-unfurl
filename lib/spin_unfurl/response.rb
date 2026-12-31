@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinUnfurl
   # The status, headers and, for a page, the body of an HTTP response.
   class Response

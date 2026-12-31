@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require_relative "spin_unfurl/address"
 require_relative "spin_unfurl/fetcher"
 require_relative "spin_unfurl/link"
