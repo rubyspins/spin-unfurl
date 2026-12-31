@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require_relative "address/ipv4"
 require_relative "address/ipv6"
 

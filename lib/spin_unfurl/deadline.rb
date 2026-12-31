@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinUnfurl
   # A page that broke a limit: too slow, too large, or not HTTP.
   class Refused < StandardError; end
