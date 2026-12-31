@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinUnfurl
   module Address
     # IPv4 addresses as Integers.
